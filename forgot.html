@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şifremi Sıfırla | GameVerse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #000000;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow:focus {
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+    <div class="w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-700">
+        <!-- Back Button -->
+        <a href="index.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors mb-6 group">
+            <i data-lucide="arrow-left" class="w-5 h-5 group-hover:-translate-x-1 transition-transform"></i>
+            <span class="text-sm font-medium">Giriş Ekranına Dön</span>
+        </a>
+
+        <!-- Header -->
+        <div class="flex flex-col items-center mb-8 text-center px-4">
+            <img src="gameverse_logo.png" alt="Logo" class="w-auto h-16 object-contain mb-4">
+            <h1 class="text-3xl font-bold text-white tracking-tight">Şifremi Unuttum</h1>
+            <p class="text-slate-400 mt-2 text-sm leading-relaxed">Endişelenmeyin! GameVerse hesabınızı kurtarmak için bilgilerinizi girin.</p>
+        </div>
+
+        <!-- Recovery Card -->
+        <div class="glass p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+            <div id="recoveryFormContainer">
+                <form id="forgotForm" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-300 ml-1">E-posta Adresi</label>
+                        <div class="relative">
+                            <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500"></i>
+                            <input type="email" id="recoveryEmail" placeholder="ornek@mail.com"
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-xl py-3.5 pl-10 pr-4 text-white placeholder-slate-500 focus:outline-none glow transition-all">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 py-2">
+                        <div class="h-px bg-slate-800 flex-grow"></div>
+                        <span class="text-xs text-slate-500 font-bold uppercase tracking-widest">veya</span>
+                        <div class="h-px bg-slate-800 flex-grow"></div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-300 ml-1">Telefon Numarası</label>
+                        <div class="relative">
+                            <i data-lucide="phone" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500"></i>
+                            <input type="tel" id="recoveryPhone" placeholder="+90 5xx xxx xx xx"
+                                class="w-full bg-slate-900/50 border border-slate-700 rounded-xl py-3.5 pl-10 pr-4 text-white placeholder-slate-500 focus:outline-none glow transition-all">
+                        </div>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-white text-black font-bold py-4 rounded-xl shadow-lg hover:bg-slate-200 transition-all active:scale-[0.98] mt-4 flex items-center justify-center gap-2">
+                        <span>Bağlantı Gönder</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success State (Hidden by default) -->
+            <div id="successState" class="hidden py-8 flex flex-col items-center text-center animate-in fade-in zoom-in duration-500">
+                <div class="w-16 h-16 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center mb-6">
+                    <i data-lucide="check-circle" class="w-10 h-10"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Talimatlar Gönderildi!</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                    Girdiğiniz bilgilere göre sıfırlama bağlantısını içeren bir mesaj gönderdik. Lütfen gelen kutunuzu kontrol edin.
+                </p>
+                <a href="index.html" class="text-indigo-400 font-semibold hover:underline">Giriş Ekranına Dön</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

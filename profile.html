@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="profilePageTitle">Gamer Profile | GameVerse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --neon-purple: #bf00ff;
+            --neon-green: #00ff00;
+            --dark-bg: #0a0b10;
+            --card-glass: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(191, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(99, 102, 241, 0.08) 0%, transparent 40%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: var(--card-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel:hover {
+            border-color: rgba(191, 0, 255, 0.2);
+            box-shadow: 0 0 20px rgba(191, 0, 255, 0.05);
+        }
+        .sidebar-link {
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .sidebar-link.active i { color: var(--neon-purple); filter: drop-shadow(0 0 8px var(--neon-purple)); }
+        .sidebar-link.active::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 25%;
+            bottom: 25%;
+            width: 4px;
+            background: var(--neon-purple);
+            box-shadow: 0 0 10px var(--neon-purple);
+            border-radius: 0 4px 4px 0;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+        
+        .profile-tab {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .profile-tab.active {
+            color: var(--neon-purple);
+            background: rgba(191, 0, 255, 0.05);
+        }
+        .profile-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--neon-purple), transparent);
+        }
+
+        /* --- MOBİL UYUMLULUK SİSTEMİ (max-width: 768px) --- */
+        @media screen and (max-width: 768px) {
+            .max-w-\[1600px\] {
+                padding: 1rem !important;
+                flex-direction: column !important;
+                gap: 1.5rem !important;
+            }
+            aside { display: none !important; }
+            main { width: 100% !important; padding: 0 !important; }
+            .grid, .lg\:grid-cols-12 { grid-template-columns: 1fr !important; display: flex !important; flex-direction: column !important; }
+            img, video { max-width: 100% !important; height: auto !important; }
+            header { flex-direction: column !important; gap: 1rem !important; }
+            header .w-\[400px\] { width: 100% !important; }
+            .glass-panel { padding: 1rem !important; border-radius: 1.25rem !important; }
+            #nexAIModal > div:last-child { height: 85vh !important; border-radius: 2rem 2rem 0 0 !important; }
+            .h-\[400px\], .min-h-\[400px\] { min-height: 250px !important; }
+            .md\:w-44 { width: 80px !important; height: 80px !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="max-w-[1600px] mx-auto flex gap-8 p-4 md:p-6 lg:p-8">
+        
+        <!-- SIDEBAR (Gaming Nav - Same as Home) -->
+        <aside class="hidden xl:flex flex-col w-72 h-[calc(100vh-4rem)] sticky top-8 bg-slate-950/20 backdrop-blur-xl border border-white/5 rounded-[2rem] p-8">
+            <div class="flex items-center gap-3 mb-12 px-2 cursor-pointer group" onclick="window.location.href='home.html'">
+                <div class="w-10 h-10 bg-gradient-to-br from-fuchsia-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-fuchsia-600/20">
+                    <img src="gameverse_logo.png" alt="Logo" class="w-6 h-6 object-contain">
+                </div>
+                <span class="text-2xl font-bold tracking-tighter text-white uppercase tracking-[0.2em]">GameVerse</span>
+            </div>
+
+            <nav class="space-y-4 flex-grow">
+                <a href="home.html" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-400 hover:text-white transform hover:translate-x-1">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    <span data-i18n="home">Ana Sayfa</span>
+                </a>
+                <a href="discover.html" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-400 hover:text-white transform hover:translate-x-1">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                    <span data-i18n="discover">Keşfet</span>
+                </a>
+                <a href="notifications.html" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-400 hover:text-white transform hover:translate-x-1">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                    <span data-i18n="notifications">Bildirimler</span>
+                </a>
+                <a href="messages.html" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-400 hover:text-white transform hover:translate-x-1">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                    <span data-i18n="messages">Mesajlar</span>
+                </a>
+                <a href="profile.html" class="sidebar-link active flex items-center gap-4 px-4 py-3 rounded-2xl text-white font-semibold transform hover:translate-x-1">
+                    <i data-lucide="user" class="w-5 h-5 text-fuchsia-500"></i>
+                    <span data-i18n="profile">Profil</span>
+                </a>
+
+                <!-- Nex AI Tab -->
+                <a href="#" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-2xl text-slate-400 hover:text-white transform hover:translate-x-1 group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-r from-fuchsia-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <i data-lucide="sparkles" class="w-5 h-5 group-hover:text-fuchsia-400 transition-colors"></i>
+                    <span class="font-bold tracking-tight">Nex AI</span>
+                    <span class="ml-auto bg-fuchsia-500/20 text-fuchsia-400 text-[8px] px-1.5 py-0.5 rounded-full font-black uppercase tracking-tighter border border-fuchsia-500/30">Alpha</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto pt-8 border-t border-white/5">
+                <div class="flex items-center gap-3 bg-white/5 p-4 rounded-2xl border border-white/5 group hover:border-fuchsia-500/30 transition-all cursor-pointer" onclick="window.location.href='profile.html'">
+                    <img id="sidebarAvatar" src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" class="w-10 h-10 rounded-full border border-slate-700 bg-slate-800 object-cover">
+                    <div class="flex-grow min-w-0">
+                        <p id="localUserName" class="text-sm font-bold text-white truncate">Wild West Wanderer</p>
+                        <p class="text-[10px] mono text-fuchsia-400/80 tracking-widest uppercase">PRO PLAYER</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="flex-grow min-w-0 space-y-8">
+            
+            <!-- TOP HUD (Search & Stats) -->
+            <header class="flex flex-col md:flex-row gap-6 items-center justify-between">
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="relative w-full md:w-[400px]">
+                        <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500"></i>
+                        <input type="text" data-i18n-attr="placeholder:search_placeholder" placeholder="Sistemde Ara..." class="w-full bg-white/5 border border-white/5 rounded-2xl py-3.5 pl-12 pr-4 text-sm focus:outline-none focus:border-fuchsia-500/50 transition-all">
+                    </div>
+
+                </div>
+
+                <div class="flex items-center gap-6 glass-panel px-6 py-3 w-full md:w-auto">
+                    <div class="flex flex-col items-end">
+                        <p class="text-[10px] mono text-slate-500 tracking-widest uppercase">Account Level</p>
+                        <div class="flex items-center gap-2">
+                            <span class="text-fuchsia-400 font-bold">Lv. <span id="userLevelVal">999</span></span>
+                            <div class="w-32 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="userXPBar" class="h-full bg-gradient-to-r from-fuchsia-600 to-indigo-600 w-[100%] shadow-[0_0_10px_rgba(191,0,255,0.4)]"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="p-2.5 bg-fuchsia-600/10 hover:bg-fuchsia-600/20 text-fuchsia-500 rounded-xl border border-fuchsia-500/20 transition-all">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="toggleSettingsModal()" class="p-2.5 bg-slate-800/50 hover:bg-slate-700/50 text-white rounded-xl border border-white/5 transition-all">
+                        <i data-lucide="settings" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- GLOBAL PROFILE HERO (Unique Bento Style) -->
+            <section class="relative rounded-[2.5rem] overflow-hidden min-h-[400px] border border-white/10 group shadow-2xl">
+                <!-- User's GIF Banner -->
+                <div id="profileBanner" class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-[2s] group-hover:scale-110"></div>
+                <!-- Dark Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                
+                <!-- Profile Content Overlay -->
+                <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12 flex flex-col md:flex-row items-end justify-between gap-8">
+                    <div class="flex items-end gap-6 relative">
+                        <div class="relative group/avatar">
+                            <img id="profileAvatar" src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" 
+                                class="w-32 h-32 md:w-44 md:h-44 rounded-[2rem] border-4 border-[#0a0b10] bg-slate-800 shadow-2xl object-cover hover:rotate-2 transition-all duration-500">
+                            <div id="profileOnlineBadge" class="absolute -bottom-2 -right-2 bg-emerald-500 text-black font-black px-3 py-1 rounded-lg text-xs border-4 border-[#0a0b10] shadow-xl">ONLINE</div>
+                        </div>
+                        <div class="mb-6 relative z-10">
+                            <div class="flex flex-col gap-0">
+                                <h1 id="profileDisplayName" class="text-3xl md:text-4xl font-black italic tracking-tighter text-white drop-shadow-lg uppercase leading-none">...</h1>
+                                <span id="profileHandle" class="text-fuchsia-400 font-bold mono text-lg md:text-xl tracking-widest uppercase opacity-80 mt-1">@...</span>
+                                
+                                <!-- Back to Trend Button (Hidden by default) -->
+                                <div id="backToTrendBtn" class="hidden mt-4">
+                                    <button onclick="goBackToTrend()" class="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-[10px] font-black mono text-slate-400 hover:text-fuchsia-400 transition-all uppercase tracking-widest">
+                                        <i data-lucide="arrow-left" class="w-3 h-3"></i>
+                                        <span>Geri Dön: ...</span>
+                                    </button>
+                                </div>
+                                
+                                <!-- Compact Audio HUD (Visible only for Talha) -->
+                                <div id="profileAudioHUD" class="hidden mt-2 items-center gap-3 bg-white/5 backdrop-blur-md border border-white/10 rounded-xl px-4 py-2 w-fit group/player hover:border-fuchsia-500/30 transition-all">
+                                    <button onclick="toggleGlobalMusic(this)" class="w-8 h-8 rounded-full bg-fuchsia-600/20 flex items-center justify-center text-fuchsia-400 hover:bg-fuchsia-600 hover:text-white transition-all shadow-lg shadow-fuchsia-600/10">
+                                        <i data-lucide="play" class="w-4 h-4 ml-0.5" id="profilePlayIcon"></i>
+                                    </button>
+                                    <div class="flex flex-col">
+                                        <span class="text-[9px] mono text-slate-500 uppercase tracking-widest font-black leading-none mb-1">Sonic Intel</span>
+                                        <div class="flex items-center gap-2">
+                                            <span id="profileSongName" class="text-[10px] font-bold text-white/70 whitespace-nowrap">Golden Brown</span>
+                                            <div class="w-16 h-1 bg-white/5 rounded-full overflow-hidden">
+                                                <div id="audioProgress" class="h-full bg-fuchsia-500 w-0 transition-all duration-300"></div>
+                                            </div>
+                                            <!-- Volume Control -->
+                                            <div class="flex items-center gap-2 ml-1 opacity-40 hover:opacity-100 transition-opacity">
+                                                <button onclick="toggleMute()" class="text-slate-500 hover:text-white transition-colors">
+                                                    <i data-lucide="volume-2" class="w-3 h-3" id="volumeIcon"></i>
+                                                </button>
+                                                <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5" oninput="changeVolume(this.value)" class="w-10 h-1 bg-white/10 rounded-full appearance-none cursor-pointer accent-fuchsia-500">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <audio id="profileAudio" src="music/goldenbrown.mp3"></audio>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="profileActionContainer" class="flex gap-4 mb-4">
+                        <button id="profileActionBtn" class="px-8 py-3 bg-white text-black font-black rounded-2xl hover:bg-fuchsia-100 transition-all transform hover:-translate-y-1 shadow-xl uppercase tracking-tighter italic">YÜKLENİYOR</button>
+                        <button id="logoutBtn" onclick="handleLogout()" class="p-3 bg-rose-500/20 text-rose-500 rounded-2xl border border-rose-500/20 hover:bg-rose-500/30 transition-all flex items-center justify-center hidden">
+                            <i data-lucide="log-out" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BENTO GRID SYSTEM -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-20 md:pb-0">
+                
+                <!-- Left Column: Gamer HUD Stats -->
+                <div class="lg:col-span-4 space-y-8">
+                    <!-- Bio & Details Card -->
+                    <div class="glass-panel p-8 space-y-6 relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 w-32 h-32 bg-fuchsia-500/5 rounded-full blur-3xl"></div>
+                        <h4 class="text-sm font-black mono tracking-[0.2em] text-slate-500 uppercase">Gamer Intelligence</h4>
+                        <p id="profileBio" class="text-slate-300 leading-relaxed font-medium">...</p>
+                        
+                        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/5">
+                            <div class="space-y-1">
+                                <p class="text-[10px] mono text-slate-500 uppercase font-black">Location</p>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-fuchsia-500"></i>
+                                    <span id="profileLocation" class="text-sm font-bold text-white">...</span>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="text-[10px] mono text-slate-500 uppercase font-black">Join Date</p>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-indigo-400"></i>
+                                    <span id="profileJoinDate" class="text-sm font-bold text-white">...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Follow System Interaction -->
+                        <div class="flex gap-6 mt-6 p-4 bg-white/5 rounded-2xl border border-white/5">
+                            <div onclick="openFollowingModal()" class="flex flex-col cursor-pointer group">
+                                <span id="followingCount" class="text-xl font-black text-white group-hover:text-fuchsia-400 transition-colors">0</span>
+                                <span class="text-[10px] mono text-slate-500 uppercase tracking-widest font-black" data-i18n="following_label">Takip Edilen</span>
+                            </div>
+                            <div class="w-px h-8 bg-white/10 self-center"></div>
+                            <div onclick="openFollowersModal()" class="flex flex-col cursor-pointer group">
+                                <span id="followerCount" class="text-xl font-black text-white group-hover:text-indigo-400 transition-colors">0</span>
+                                <span class="text-[10px] mono text-slate-500 uppercase tracking-widest font-black" data-i18n="followers_label">Takipçi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements & Status Card -->
+                    <div id="accountStatusCard" class="glass-panel p-8 space-y-6 bg-gradient-to-br from-indigo-950/10 to-transparent">
+                        <h4 class="text-sm font-black mono tracking-[0.2em] text-slate-500 uppercase">Account Status</h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="text-sm font-bold text-slate-400">Account Level</span>
+                                <span id="profileLevel" class="text-indigo-400 font-black italic tracking-tighter">LVL 99</span>
+                            </div>
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="text-sm font-bold text-slate-400">Global Rank</span>
+                                <span id="worldRank" class="text-fuchsia-400 font-black italic tracking-tighter">#1 WORLDWIDE</span>
+                            </div>
+                            <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-fuchsia-600 to-indigo-600 w-full shadow-[0_0_10px_rgba(191,0,255,0.4)]"></div>
+                            </div>
+                            <p id="profileSarcasmNote" class="text-xs text-indigo-400 font-medium italic p-4 bg-indigo-500/5 rounded-xl border border-indigo-500/10">...</p>
+                        </div>
+                        
+                        <div id="profileBadges" class="flex flex-wrap gap-2 pt-4">
+                            <!-- Rozetler script.js üzerinden level'e göre dinamik yüklenecek -->
+                            <span class="px-3 py-1 bg-white/5 rounded-lg border border-white/10 text-[10px] font-black mono text-emerald-400 uppercase">VETERAN</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-lg border border-white/10 text-[10px] font-black mono text-amber-400 uppercase">COLLECTOR</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-lg border border-white/10 text-[10px] font-black mono text-rose-400 uppercase">ALPHA</span>
+                        </div>
+                    </div>
+
+                    <!-- Neural Trends (Synced with Home) -->
+                    <div class="glass-panel p-8 space-y-6 relative overflow-hidden group">
+                        <div class="absolute -right-10 -top-10 w-24 h-24 bg-fuchsia-600/5 rounded-full blur-2xl"></div>
+                        <h4 class="font-black text-[10px] mono tracking-[0.2em] text-slate-500 uppercase">Neural Trends</h4>
+                        <div class="space-y-3">
+                            <div onclick="window.location.href='trend.html?id=crimson_desert'" class="p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-fuchsia-500/40 hover:bg-fuchsia-500/5 transition-all cursor-pointer group/item">
+                                <div class="flex items-center gap-2 mb-1.5">
+                                    <span class="text-[9px] mono font-black px-2 py-0.5 bg-rose-500/20 text-rose-400 rounded-md border border-rose-500/20">182.0K INTEL</span>
+                                    <span class="text-[9px] mono text-slate-500 uppercase font-bold tracking-widest">Crimson Desert</span>
+                                </div>
+                                <p class="text-sm font-black italic tracking-tighter text-slate-200 group-hover/item:text-fuchsia-400 transition-colors uppercase">AÇIK DÜNYA MEKANIKLERI SIZDIRILDI!</p>
+                            </div>
+                            <div onclick="window.location.href='trend.html?id=gta6'" class="p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-all cursor-pointer group/item">
+                                <div class="flex items-center gap-2 mb-1.5">
+                                    <span class="text-[8px] mono font-black px-2 py-0.5 bg-indigo-500/20 text-indigo-400 rounded-md border border-indigo-500/20 uppercase">Global Rumor</span>
+                                    <span class="text-[8px] mono text-slate-500 uppercase font-bold tracking-widest">GTA VI</span>
+                                </div>
+                                <p class="text-xs font-black italic tracking-tighter text-slate-200 group-hover/item:text-indigo-400 transition-colors uppercase">Lansman Tarihi 2026 Mart Olabilir mi?</p>
+                            </div>
+                        </div>
+                        <button onclick="window.location.href='discover.html'" class="w-full py-3 text-[9px] mono font-black text-slate-500 hover:text-fuchsia-400 border border-dashed border-white/10 rounded-xl hover:border-fuchsia-500/50 transition-all uppercase tracking-widest">Neural Database Access</button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Content Feed (The Action Area) -->
+                <div class="lg:col-span-8 space-y-8 min-h-[1000px]">
+                    <!-- Tabs Navigation (Unique HUD Console Style) -->
+                    <div class="flex gap-2 p-2 bg-slate-950/40 backdrop-blur-xl border border-white/5 rounded-[2rem]">
+                        <button onclick="switchProfileTab('posts', this)" class="flex-grow profile-tab active py-4 px-6 rounded-2xl font-black italic tracking-tighter uppercase transition-all flex items-center justify-center gap-3" data-i18n="posts_tab">
+                            <i data-lucide="zap" class="w-4 h-4"></i>
+                            Gönderiler
+                        </button>
+                        <button onclick="switchProfileTab('replies', this)" class="flex-grow profile-tab py-4 px-6 rounded-2xl font-black italic tracking-tighter uppercase text-slate-500 hover:text-white transition-all flex items-center justify-center gap-3" data-i18n="replies_tab">
+                            <i data-lucide="message-square" class="w-4 h-4"></i>
+                            Yanıtlar
+                        </button>
+                        <button onclick="switchProfileTab('likes', this)" class="flex-grow profile-tab py-4 px-6 rounded-2xl font-black italic tracking-tighter uppercase text-slate-500 hover:text-white transition-all flex items-center justify-center gap-3" data-i18n="likes_tab">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                            Beğeniler
+                        </button>
+                    </div>
+
+                    <!-- Profile Stream (Feed) -->
+                    <div id="profileFeed" class="space-y-6">
+                        <!-- Posts dynamically injected here -->
+                    </div>
+
+                    <!-- Likes Stream (Feed) -->
+                    <div id="likesFeed" class="hidden space-y-6">
+                        <!-- Liked items dynamically injected here -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="emptyState" class="hidden glass-panel p-20 text-center space-y-6 border-dashed">
+                        <div class="w-20 h-20 bg-slate-800/50 rounded-full flex items-center justify-center mx-auto border border-white/5">
+                            <i data-lucide="ghost" class="w-10 h-10 text-slate-600"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-2xl font-black italic tracking-tighter text-slate-300">Intel Lost in Void...</h3>
+                            <p id="emptyStateText" class="text-slate-500 max-w-xs mx-auto text-sm font-medium">Bu oyuncu henüz hikayesini dijital evrene yansıtmamış.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODALS (Mainly the same logic, but styled to match Dashboard) -->
+    
+    <!-- EDIT PROFILE MODAL -->
+    <div id="editProfileModal" class="fixed inset-0 z-[1000] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xl transition-all duration-300">
+        <div class="glass-panel w-full max-w-lg overflow-hidden shadow-2xl border-white/10">
+            <div class="flex items-center justify-between p-6 border-b border-white/10 bg-white/5">
+                <div class="flex items-center gap-3">
+                    <button onclick="closeEditModal()" class="p-2 hover:bg-white/10 rounded-xl transition-colors text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+                    <h3 class="text-xl font-black italic tracking-tighter text-white uppercase">Profile Configuration</h3>
+                </div>
+                <button onclick="saveProfileChanges()" class="bg-fuchsia-600 hover:bg-fuchsia-500 text-white px-8 py-2.5 rounded-xl text-sm font-black tracking-widest shadow-lg shadow-fuchsia-600/30 transition-all uppercase">Save</button>
+            </div>
+
+            <div class="max-h-[70vh] overflow-y-auto custom-scrollbar p-6 space-y-8">
+                <!-- Banner Change -->
+                <div class="space-y-4">
+                    <label class="text-[10px] mono font-black uppercase text-slate-500 tracking-[0.2em]">Visual Environment (Banner)</label>
+                    <div class="relative h-40 bg-slate-950 rounded-2xl overflow-hidden border border-white/10 group cursor-pointer" onclick="document.getElementById('editBannerInput').click()">
+                        <div id="editBannerPreview" class="w-full h-full bg-cover bg-center opacity-50 group-hover:opacity-70 transition-opacity"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="camera" class="w-8 h-8 text-white group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                    <input type="file" id="editBannerInput" class="hidden" accept="image/*" onchange="previewImage(this, 'editBannerPreview')">
+                </div>
+
+                <!-- Avatar Change -->
+                <div class="flex items-center gap-8">
+                    <div class="relative group cursor-pointer" onclick="document.getElementById('editAvatarInput').click()">
+                        <img id="editAvatarPreview" src="" class="w-24 h-24 rounded-2xl object-cover border-2 border-white/10 group-hover:border-fuchsia-500 transition-colors">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/40 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i data-lucide="camera" class="w-5 h-5 text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow">
+                        <label class="text-[10px] mono font-black uppercase text-slate-500 tracking-[0.2em] block mb-2">Biographical Data</label>
+                        <textarea id="editBioInput" rows="3" class="w-full bg-white/5 border border-white/5 rounded-xl p-4 text-sm focus:outline-none focus:border-fuchsia-500/50 transition-all resize-none text-slate-300" placeholder="Update your story..."></textarea>
+                    </div>
+                    <input type="file" id="editAvatarInput" class="hidden" accept="image/*" onchange="previewImage(this, 'editAvatarPreview')">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOLLOWING/FOLLOWERS MODALS (Shared Design) -->
+    <div id="followingModal" class="fixed inset-0 z-[1000] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xl">
+        <div class="glass-panel w-full max-w-md h-[600px] flex flex-col overflow-hidden">
+            <div class="p-6 border-b border-white/10 flex items-center justify-between">
+                <h3 class="text-xl font-black uppercase tracking-widest text-white">Following</h3>
+                <button onclick="closeFollowingModal()" class="p-2 hover:bg-white/10 rounded-xl transition-colors"><i data-lucide="x" class="w-5 h-5 text-slate-400"></i></button>
+            </div>
+            <div id="followingModalBody" class="flex-grow overflow-y-auto custom-scrollbar p-2"></div>
+        </div>
+    </div>
+
+    <div id="followersModal" class="fixed inset-0 z-[1000] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xl">
+        <div class="glass-panel w-full max-w-md h-[600px] flex flex-col overflow-hidden">
+            <div class="p-6 border-b border-white/10 flex items-center justify-between">
+                <h3 class="text-xl font-black uppercase tracking-widest text-white">Followers</h3>
+                <button onclick="closeFollowersModal()" class="p-2 hover:bg-white/10 rounded-xl transition-colors"><i data-lucide="x" class="w-5 h-5 text-slate-400"></i></button>
+            </div>
+            <div id="followersModalBody" class="flex-grow overflow-y-auto custom-scrollbar p-2"></div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL (Global) -->
+    <div id="settingsModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-[2000] backdrop-blur-xl transition-all duration-300">
+        <div class="glass-panel w-full max-w-sm p-8 shadow-2xl relative">
+             <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-slate-400 bg-white/5 p-2 rounded-full"><i data-lucide="x" class="w-4 h-4"></i></button>
+             <h3 class="text-xl font-black italic tracking-tighter mb-8 uppercase text-white">System Settings</h3>
+             <div class="space-y-8">
+                <div>
+                    <label class="block text-[10px] mono text-slate-500 uppercase tracking-[0.2em] mb-3 font-black">Neural Interface Language</label>
+                    <select id="languageSelect" class="w-full bg-slate-950 border border-white/5 text-white text-sm rounded-xl p-4 cursor-pointer focus:border-fuchsia-500/50 transition-all outline-none" onchange="saveSettings()">
+                        <option value="tr">Türkçe</option>
+                        <option value="en">English (US)</option>
+                        <option value="de">Deutsch</option>
+                        <option value="jp">日本語</option>
+                        <option value="fr">Français</option>
+                    </select>
+                </div>
+                <button onclick="closeSettingsModal()" class="w-full bg-fuchsia-600 py-4 rounded-xl font-black tracking-widest uppercase hover:scale-[1.02] transition-transform shadow-lg shadow-fuchsia-600/30">Commit Changes</button>
+             </div>
+        </div>
+    </div>
+
+    <!-- NEX AI MODAL -->
+    <div id="nexAIModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 md:p-8">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="toggleNexAI()"></div>
+        <div class="relative w-full max-w-2xl bg-slate-900/90 border border-fuchsia-500/30 rounded-[2.5rem] shadow-[0_0_50px_rgba(191,0,255,0.2)] overflow-hidden flex flex-col h-[700px] animate-in zoom-in-95 duration-300">
+            <!-- Header -->
+            <div class="p-6 border-b border-white/5 flex items-center justify-between bg-gradient-to-r from-fuchsia-600/10 to-indigo-600/10">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-fuchsia-600 flex items-center justify-center shadow-[0_0_15px_rgba(192,38,211,0.5)]">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-white animate-pulse"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-black italic tracking-tighter text-white uppercase">Nex AI <span class="text-[10px] not-italic font-mono text-fuchsia-400 ml-2 px-2 py-0.5 border border-fuchsia-400/30 rounded-full">Active</span></h2>
+                        <p class="text-xs text-slate-500 font-medium">Platform Zekası & Espor Asistanı</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearNexChat()" class="p-2 hover:bg-white/5 rounded-full transition-colors text-slate-400 hover:text-rose-500" title="Sohbeti Temizle">
+                        <i data-lucide="trash-2" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="toggleNexAI()" class="p-2 hover:bg-white/5 rounded-full transition-colors">
+                        <i data-lucide="x" class="w-6 h-6 text-slate-400"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Chat Area -->
+            <div id="nexChatContainer" class="flex-grow overflow-y-auto p-6 space-y-6 scrollbar-hide">
+                <div class="flex gap-4 items-start">
+                    <div class="w-8 h-8 rounded-lg bg-fuchsia-600/20 flex items-center justify-center border border-fuchsia-500/30">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-fuchsia-400"></i>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-2xl rounded-tl-none border border-white/5 max-w-[80%]">
+                        <p class="text-sm text-slate-200 leading-relaxed">Selam! Ben <b>Nex</b>. Profilleri incelerken sana eşlik ediyorum. Bu oyuncu hakkında neler düşünüyorsun? 🚀</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Input Area -->
+            <div class="p-6 border-t border-white/5 bg-black/20">
+                <div class="relative flex items-center gap-3">
+                    <input type="text" id="nexInput" placeholder="Nex'e bir şey sor..." class="flex-grow bg-white/5 border border-white/10 rounded-2xl py-4 pl-6 pr-14 text-sm focus:outline-none focus:border-fuchsia-500/50 transition-all text-white" onkeypress="if(event.key === 'Enter') sendNexMessage()">
+                    <button onclick="sendNexMessage()" class="absolute right-2 p-2.5 bg-fuchsia-600 hover:bg-fuchsia-500 text-white rounded-xl shadow-lg transition-all active:scale-95">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <p class="text-[9px] text-center text-slate-600 mt-4 uppercase tracking-[0.2em] font-bold">Nex Neural Engine v1.0.4 - Alpha Access</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof loadProfileContent === 'function') {
+                loadProfileContent();
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
